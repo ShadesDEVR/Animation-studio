@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f8fc">
+  <title>ToonForge — Animation Studio</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r160/three.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✦</span><span>ToonForge<small>ANIMATION STUDIO</small></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <button class="nav-item active" data-panel="editor">▦ <span>Studio editor</span></button>
+      <button class="nav-item" data-panel="characters">♟ <span>Characters</span></button>
+      <button class="nav-item" data-panel="backgrounds">▧ <span>Backgrounds & props</span></button>
+      <button class="nav-item" data-panel="ai">✧ <span>AI workshop</span></button>
+      <button class="nav-item" data-panel="projects">▤ <span>My projects</span></button>
+      <div class="sidebar-bottom"><div class="private-pill">● Private workspace</div><p>Your projects are saved in this browser on this device.</p></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="crumb">Workspace</span><span class="crumb-sep">/</span><strong id="pageTitle">Studio editor</strong></div>
+        <div class="top-actions"><span class="save-status" id="saveStatus">All changes saved</span><button class="btn btn-quiet" id="modeToggle">⚙ Advanced mode</button><button class="btn btn-primary" id="saveBtn">Save project</button></div>
+      </header>
+      <section class="content">
+        <section id="editorPanel" class="panel">
+          <div class="welcome-row"><div><div class="eyebrow">YOUR CREATIVE PLAYGROUND</div><h1>Let's make a cartoon.</h1><p>Build a scene, bring characters to life, and tell your story.</p></div><div class="mode-chip" id="modeChip">Simple mode</div></div>
+          <div class="editor-layout">
+            <div class="stage-column">
+              <div class="stage-toolbar"><div class="tabs"><button class="tab active" data-view="2d">2D stage</button><button class="tab" data-view="3d">3D stage</button></div><div class="toolbar-actions"><button class="icon-btn" id="clearStage" title="Clear stage">⌫</button><button class="icon-btn" id="fitStage" title="Fit stage">⛶</button></div></div>
+              <div class="stage-wrap"><canvas id="stage2d" width="960" height="540" aria-label="2D animation stage"></canvas><div id="stage3d" class="stage3d hidden"></div><div class="stage-hint" id="stageHint">Choose a character or draw on the stage</div></div>
+              <div class="timeline">
+                <div class="timeline-head"><strong>Timeline</strong><div class="play-controls"><button class="icon-btn" id="toStart">|◀</button><button class="play-btn" id="playBtn">▶ Play</button><button class="icon-btn" id="toEnd">▶|</button><label class="duration-label">Duration <input id="duration" type="number" min="1" max="60" value="5"> sec</label></div></div>
+                <div class="timeline-track"><div class="track-label">Scene</div><div class="track-line"><span class="playhead" id="playhead"></span><div class="key-marker"></div></div></div>
+                <div class="timeline-track"><div class="track-label">Characters</div><div class="track-line character-track" id="characterTrack"><span class="track-empty">Add a character to start animating</span></div></div>
+                <div class="advanced-only timeline-track"><div class="track-label">Keyframes</div><div class="track-line"><button class="keyframe-btn" id="addKeyframe">＋ Add keyframe</button></div></div>
+              </div>
+            </div>
+            <aside class="tools-panel">
+              <div class="tool-tabs"><button class="tool-tab active" data-tool="add">Add</button><button class="tool-tab" data-tool="draw">Draw</button><button class="tool-tab" data-tool="animate">Animate</button></div>
+              <div id="toolAdd" class="tool-content">
+                <h3>Build your scene</h3><p class="muted">Add something to your stage.</p>
+                <div class="add-grid"><button class="add-tile" id="addBuddy"><span>🐻</span><b>Cartoon buddy</b></button><button class="add-tile" id="addCircle"><span>●</span><b>Shape</b></button><button class="add-tile" id="importImage"><span>▧</span><b>Import image</b></button><button class="add-tile" id="addText"><span>T</span><b>Text</b></button><button class="add-tile" id="addTree"><span>🌳</span><b>Tree prop</b></button><button class="add-tile" id="addCloud"><span>☁</span><b>Cloud prop</b></button></div>
+                <input type="file" id="imageInput" accept="image/*" hidden>
+                <div class="section-divider"></div><h3>Background</h3><div class="swatches"><button data-bg="#dff2ff" style="background:#dff2ff"></button><button data-bg="#fff0d8" style="background:#fff0d8"></button><button data-bg="#dff4df" style="background:#dff4df"></button><button data-bg="#f2e5ff" style="background:#f2e5ff"></button><button data-bg="#ffffff" style="background:#fff"></button></div>
+              </div>
+              <div id="toolDraw" class="tool-content hidden"><h3>Drawing tools</h3><p class="muted">Draw directly on the stage.</p><label>Brush color <input type="color" id="brushColor" value="#27364b"></label><label>Brush size <input type="range" id="brushSize" min="1" max="40" value="6"></label><button class="btn btn-secondary full" id="eraserBtn">Use eraser</button><button class="btn btn-secondary full" id="clearDrawing">Clear drawing</button><p class="tip">Tip: click and drag on the 2D stage to draw.</p></div>
+              <div id="toolAnimate" class="tool-content hidden"><h3>Quick actions</h3><p class="muted">Select a character, then choose an action.</p><div class="action-list"><button data-action="bounce">↕ Bounce</button><button data-action="shake">〰 Shake</button><button data-action="spin">⟳ Spin</button><button data-action="slide">➜ Slide across</button></div><label>Selected character <select id="selectedObject"><option value="">None selected</option></select></label><p class="tip">Actions preview on the stage. Add keyframes in Advanced mode for more control.</p></div>
+              <div class="selection-box"><h3>Selection</h3><p id="selectionName" class="muted">Nothing selected</p><div class="selection-actions"><button id="moveLeft">←</button><button id="moveRight">→</button><button id="moveUp">↑</button><button id="moveDown">↓</button><button id="deleteSelected" class="danger-text">Delete</button></div></div>
+            </aside>
+          </div>
+        </section>
+        <section id="charactersPanel" class="panel hidden"><div class="page-heading"><div><div class="eyebrow">CAST & CREW</div><h1>Characters</h1><p>Make a cast of memorable cartoon characters.</p></div><button class="btn btn-primary" id="characterCreate">＋ Create character</button></div><div class="library-grid" id="characterLibrary"></div></section>
+        <section id="backgroundsPanel" class="panel hidden"><div class="page-heading"><div><div class="eyebrow">SET DESIGN</div><h1>Backgrounds & props</h1><p>Build a world for your characters to play in.</p></div></div><div class="library-grid"><button class="library-card" data-prop="tree"><span>🌳</span><b>Tree</b><small>Add to current scene</small></button><button class="library-card" data-prop="cloud"><span>☁️</span><b>Cloud</b><small>Add to current scene</small></button><button class="library-card" data-prop="star"><span>⭐</span><b>Star</b><small>Add to current scene</small></button><button class="library-card" data-prop="house"><span>🏠</span><b>Cartoon house</b><small>Add to current scene</small></button></div></section>
+        <section id="aiPanel" class="panel hidden"><div class="page-heading"><div><div class="eyebrow">YOUR CREATIVE PARTNER</div><h1>AI workshop</h1><p>Brainstorm characters, stories, scenes, poses and visual prompts.</p></div></div><div class="ai-card"><div class="ai-icon">✧</div><h2>What are we imagining today?</h2><p class="muted">Describe an idea and get a creative brief you can use to make it. Live image and 3D generation require connecting an AI provider; this workspace does not pretend those services are connected.</p><textarea id="aiPrompt" placeholder="A clumsy raccoon and a clever rabbit compete to build the tallest treehouse..."></textarea><div class="ai-actions"><select id="aiType"><option>Character ideas</option><option>Episode story</option><option>Scene plan</option><option>Background prompt</option><option>Pose and action ideas</option></select><button class="btn btn-primary" id="brainstormBtn">✧ Brainstorm</button></div><div id="aiResult" class="ai-result hidden"></div></div></section>
+        <section id="projectsPanel" class="panel hidden"><div class="page-heading"><div><div class="eyebrow">YOUR WORK</div><h1>My projects</h1><p>Your saved animation projects on this device.</p></div><button class="btn btn-primary" id="newProject">＋ New project</button></div><div id="projectsList" class="projects-list"></div></section>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="modal" class="modal hidden"><div class="modal-card"><button class="modal-close" id="modalClose">×</button><h2 id="modalTitle">Create character</h2><label>Character name<input id="characterName" maxlength="32" placeholder="Benny the Bear"></label><label>Body color<input type="color" id="characterColor" value="#f4a340"></label><label>Personality or notes<textarea id="characterNotes" placeholder="Cheerful, clumsy, loves snacks..."></textarea></label><button class="btn btn-primary full" id="createCharacterSave">Create character</button></div></div>
+  <footer class="footer-note">ToonForge • Private creative workspace • Your work stays in this browser unless you export or connect cloud storage.</footer>
+</body></html>
