@@ -32,6 +32,27 @@
 <section id="editorPanel" class="panel">
  <div class="project-heading"><div><div class="eyebrow">YOUR CREATIVE SPACE</div><h1 id="projectHeading">Untitled cartoon</h1><p>A good story starts with one frame. Make yours.</p></div><div class="heading-right"><span class="private-label"><i></i> PRIVATE PROJECT</span><button class="button button-quiet" id="renameProject">✎ Rename</button></div></div>
  <div class="studio-layout">
+  <aside class="asset-library-panel">
+   <div class="asset-library-head"><div><span class="asset-eyebrow">CHARACTER PACK</span><h2>The Warrior</h2><p>Young hero · 24 sprite ideas</p></div><span class="pack-star">★</span></div>
+   <div class="asset-tabs"><button class="asset-tab active" data-warrior-filter="all">All</button><button class="asset-tab" data-warrior-filter="armor">Armor</button><button class="asset-tab" data-warrior-filter="poses">Poses</button></div>
+   <div class="warrior-sprite-grid">
+    <button class="warrior-sprite-card" data-warrior-sprite="Warrior · Armor on"><span class="warrior-emoji">🧑🏻‍🦱</span><small>Armor on</small></button>
+    <button class="warrior-sprite-card" data-warrior-sprite="Warrior · Armor off"><span class="warrior-emoji">👦🏻</span><small>Armor off</small></button>
+    <button class="warrior-sprite-card" data-warrior-sprite="Warrior · Helmet"><span class="warrior-emoji">🪖</span><small>Helmet</small></button>
+    <button class="warrior-sprite-card" data-warrior-sprite="Warrior · Happy"><span class="warrior-emoji">😊</span><small>Happy</small></button>
+    <button class="warrior-sprite-card" data-warrior-sprite="Warrior · Side view"><span class="warrior-emoji">🚶🏻</span><small>Side view</small></button>
+    <button class="warrior-sprite-card" data-warrior-sprite="Warrior · Back view"><span class="warrior-emoji">🧍🏻</span><small>Back view</small></button>
+    <button class="warrior-sprite-card" data-warrior-sprite="Warrior · Run"><span class="warrior-emoji">🏃🏻</span><small>Run</small></button>
+    <button class="warrior-sprite-card" data-warrior-sprite="Warrior · Jump"><span class="warrior-emoji">🤸🏻</span><small>Jump</small></button>
+    <button class="warrior-sprite-card" data-warrior-sprite="Warrior · Attack"><span class="warrior-emoji">⚔️</span><small>Attack</small></button>
+    <button class="warrior-sprite-card" data-warrior-sprite="Warrior · Shield"><span class="warrior-emoji">🛡️</span><small>Shield</small></button>
+    <button class="warrior-sprite-card" data-warrior-sprite="Warrior · Angry"><span class="warrior-emoji">😠</span><small>Angry</small></button>
+    <button class="warrior-sprite-card" data-warrior-sprite="Warrior · Sleep"><span class="warrior-emoji">😴</span><small>Sleep</small></button>
+   </div>
+   <button class="button button-primary warrior-add-button" id="addWarriorToScene">＋ Add Warrior to scene</button>
+   <div class="asset-library-foot"><span>MY ASSETS</span><button id="openSpriteLibrary">＋</button></div>
+   <p class="asset-footnote">Choose a sprite to add it to your scene. Import your own artwork into My Sprites.</p>
+  </aside>
   <section class="stage-card">
    <div class="stage-top"><div class="stage-tabs"><button class="stage-tab active" data-view="2d">2D CANVAS</button><button class="stage-tab" data-view="3d">3D VIEW</button></div><div class="stage-tools"><span class="stage-resolution">16:9 · 1920 × 1080</span><span class="three-hint hidden" id="threeHint">DRAG TO ORBIT · SCROLL TO ZOOM</span><button class="square-button three-only hidden" id="cameraReset" title="Reset camera">⌖</button><button class="square-button three-only hidden" id="addDepth" title="Add depth to selected layer">＋Z</button><button class="square-button" id="undoBtn" title="Undo">↶</button><button class="square-button" id="redoBtn" title="Redo">↷</button><button class="square-button" id="clearStage" title="Clear stage">⌫</button><button class="square-button" id="fitStage" title="Fit stage">⛶</button></div></div>
    <div class="stage-area"><div class="stage-grid"></div><canvas id="stage2d" width="960" height="540" aria-label="2D animation canvas"></canvas><div id="stage3d" class="stage3d hidden"></div><div class="stage-empty" id="stageEmpty"><span>✳</span><b>Your scene starts here</b><small>Add a character, import artwork, or sketch an idea.</small><button class="button button-primary" id="emptyAdd">＋ Add your first character</button></div><div class="canvas-footer"><span><i></i> SCENE 01</span><span id="canvasObjectCount">0 OBJECTS</span></div></div>
