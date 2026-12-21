@@ -50,10 +50,3 @@
 #playbackSpeed{width:100%;accent-color:var(--accent)}#loopPlayback{accent-color:var(--accent);vertical-align:middle;margin-right:6px}
 #clipStart,#clipEnd{width:100%;min-width:0}
 #clipStart:disabled,#clipEnd:disabled{opacity:.4}
-
-
-/* Real Warrior sprite pack */
-.warrior-sprite-card{overflow:hidden;min-height:104px}
-.warrior-sprite-card img{display:block;width:100%;height:72px;object-fit:contain;object-position:center;background:transparent}
-.warrior-sprite-card .warrior-emoji{display:none}
-.warrior-sprite-card small{display:block;margin-top:3px}
